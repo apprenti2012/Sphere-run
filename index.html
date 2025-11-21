@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Jeu 3D - Course d'Obstacles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui" class="hidden">Score: <span id="score">0</span></div>
+    
+    <div id="startMenu" class="menu">
+        <h1>🎮 Course d'Obstacles 3D</h1>
+        <p id="instructions">
+            <span class="desktop-only">← → Flèches pour bouger | ESPACE pour sauter</span>
+            <span class="mobile-only">Utilisez les boutons tactiles pour jouer</span>
+        </p>
+        <button onclick="startGame()">COMMENCER</button>
+    </div>
+
+    <div id="gameOverMenu" class="menu hidden">
+        <h1 style="color: #ff4444;">GAME OVER</h1>
+        <p style="font-size: 32px;">Score: <span id="finalScore">0</span></p>
+        <button style="background: #44ff44; color: black;" onclick="restartGame()">REJOUER</button>
+    </div>
+
+    <!-- Contrôles tactiles (visibles uniquement sur mobile) -->
+    <div id="controls" class="hidden mobile-only">
+        <!-- Joystick virtuel pour gauche/droite -->
+        <div id="joystick">
+            <button id="leftBtn" class="control-btn">◄</button>
+            <button id="rightBtn" class="control-btn">►</button>
+        </div>
+        
+        <!-- Bouton de saut -->
+        <div id="jumpArea">
+            <button id="jumpBtn" class="jump-btn">SAUT</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script defer src="game.js"></script>
+</body>
+</html>

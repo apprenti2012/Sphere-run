@@ -1,0 +1,219 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    position: relative;
+    margin-top: 20px;
+}
+
+canvas {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1 !important;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+#ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 32px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px black;
+    z-index: 10;
+}
+
+.menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+    z-index: 100;
+}
+
+.menu h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.menu p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.menu button {
+    font-size: 24px;
+    padding: 15px 40px;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.menu button:hover {
+    background: #ff6666;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Contrôles tactiles */
+#controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    z-index: 50;
+    pointer-events: none;
+}
+
+#joystick {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    gap: 20px;
+    pointer-events: all;
+}
+
+.control-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s;
+    touch-action: manipulation;
+}
+
+.control-btn:active {
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0.95);
+}
+
+#jumpArea {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    pointer-events: all;
+}
+
+.jump-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 68, 68, 0.7);
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s;
+    touch-action: manipulation;
+}
+
+.jump-btn:active {
+    background: rgba(255, 68, 68, 0.9);
+    transform: scale(0.9);
+}
+
+/* Affichage conditionnel selon le type d'appareil */
+.mobile-only {
+    display: none;
+}
+
+.desktop-only {
+    display: inline;
+}
+
+/* Media queries pour mobile/tablette */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    .mobile-only {
+        display: block;
+    }
+    
+    .desktop-only {
+        display: none;
+    }
+    
+    #controls {
+        display: block !important;
+    }
+    
+    #ui {
+        font-size: 24px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    .menu h1 {
+        font-size: 32px;
+    }
+    
+    .menu p {
+        font-size: 16px;
+    }
+    
+    .menu button {
+        font-size: 20px;
+        padding: 12px 30px;
+    }
+}
+
+/* Cacher les contrôles sur desktop */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    #controls {
+        display: none !important;
+    }
+}
+
+/* Tablette en mode paysage */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+    #joystick {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    #jumpArea {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .control-btn {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .jump-btn {
+        width: 90px;
+        height: 90px;
+    }
+}
